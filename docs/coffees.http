@@ -1,0 +1,47 @@
+@baseUrl = http://localhost:3000
+
+### ดูกาแฟทั้งหมด
+GET {{baseUrl}}/coffees
+
+### กรองตามประเภท (hot | iced | frappe)
+GET {{baseUrl}}/coffees?type=iced
+
+### ดูกาแฟตาม id
+GET {{baseUrl}}/coffees/1
+
+### ไม่พบ id -> 404 (ใช้ถ่ายภาพ lab04-get-404.png)
+GET {{baseUrl}}/coffees/999
+
+### เพิ่มกาแฟใหม่ -> 201 (ใช้ถ่ายภาพ lab04-post-201.png)
+POST {{baseUrl}}/coffees
+Content-Type: application/json
+
+{
+  "name": "Matcha",
+  "price": 75,
+  "type": "frappe",
+  "available": true
+}
+
+### ข้อมูลไม่ถูกต้อง -> 400
+POST {{baseUrl}}/coffees
+Content-Type: application/json
+
+{
+  "name": "",
+  "price": -5
+}
+
+### แก้ไขกาแฟ
+PUT {{baseUrl}}/coffees/2
+Content-Type: application/json
+
+{
+  "name": "Iced Latte",
+  "price": 75,
+  "type": "iced",
+  "available": true
+}
+
+### ลบกาแฟ -> 204
+DELETE {{baseUrl}}/coffees/5

@@ -1,0 +1,21 @@
+{
+  "name": "coffee-shop-server",
+  "version": "1.0.0",
+  "description": "REST API ร้านกาแฟ",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/index.ts",
+    "test": "node --test src/test/coffees.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.19.4",
+    "typescript": "~6.0"
+  }
+}
